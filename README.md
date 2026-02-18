@@ -49,12 +49,12 @@ scx_tracer: Initializing...
 scx_tracer: View events under /sys/kernel/tracing/events/scx_tracer/
 ```
 
-Also, verify that `ls ls /sys/kernel/tracing/events/scx_tracer/` looks like this:
+Also, verify that `ls /sys/kernel/tracing/events/scx_tracer/` looks like this:
 ```
 enable  filter  scx_custom_trace_event
 ```
 
-You an now enable this marker like any other kernel tracepoint:
+You can now enable this event like any other kernel tracepoint:
 ```
 echo 1 | sudo tee /sys/kernel/tracing/events/scx_tracer/enable
 echo 1 | sudo tee  /sys/kernel/tracing/tracing_on
@@ -69,7 +69,7 @@ For example, to instrument your sched-ext scheduler, call `scx_custom_trace_even
 
 An example of an SCX scheduler with the markers can be found in the file `scx_simple_tracer_annotated.bpf.c`. It's a modified version of the `scx_simple.bpf.c` scheduler found [here](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/sched_ext/scx_simple.bpf.c).
 
-### How to collect trace
+### How to collect a trace
 You can use any tracing tool you'd normally use (ftrace, bpftrace, perf, Perfetto, etc).
 
 #### ftrace
